@@ -97,7 +97,7 @@ func TestAdd(t *testing.T) {
 
 `t.Run` 会生成子测试，失败时能直接看到是哪组输入。
 
-### 1、并行与清理
+### 4.1 并行与清理
 
 ```go
 func TestService(t *testing.T) {
@@ -108,7 +108,7 @@ func TestService(t *testing.T) {
 }
 ```
 
-### 2、HTTP 测试
+### 4.2 HTTP 测试
 
 标准库 `httptest` 足够测 handler：
 
@@ -123,7 +123,7 @@ func TestHealth(t *testing.T) {
 }
 ```
 
-### 3、覆盖率
+### 4.3 覆盖率
 
 ```bash
 go test ./... -cover
@@ -135,7 +135,7 @@ go tool cover -html=cover.out
 
 ## 五、基准测试与性能分析
 
-### 1、Benchmark
+### 5.1 Benchmark
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -151,7 +151,7 @@ go test -bench=. -benchmem
 
 `-benchmem` 会显示每次操作的分配次数和字节数，优化时先看分配。
 
-### 2、pprof
+### 5.2 pprof
 
 在服务里挂上标准库的 profile 接口：
 
